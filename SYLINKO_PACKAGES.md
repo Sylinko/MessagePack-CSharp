@@ -3,10 +3,11 @@
 `release-sylinko-nuget.yml` publishes MessagePack, MessagePack.Annotations and
 MessagePackAnalyzer under the original package IDs and one synchronized version.
 
-The release workflow generates a stable package version as
-`999.YYYYMMDD.<github.run_number>`, for example `999.20261001.42`. The date
+The release workflow uses `Sylinko/nuget-feed/version@v1` to generate a rerun-stable package version as
+`999.YYYYMMDD.<github.run_number>-sylinko`, for example `999.20261001.42-sylinko`. The date
 comes from the original workflow run's creation time in UTC. All packages and
 platforms from that run share the same version, including when jobs are rerun.
+The suffix is a NuGet prerelease label and remains part of the global cache identity.
 Run numbers belong to this workflow; keep one publishing workflow per package.
 Trigger it through workflow_dispatch (no version input), or push a `publish-*`
 source tag. The generated version is written to the workflow summary, and the
@@ -43,6 +44,6 @@ For local packing, run `dotnet pack -c Release` separately for
 `src/MessagePack/MessagePack.csproj`,
 `src/MessagePack.Annotations/MessagePack.Annotations.csproj` and
 `src/MessagePack.Analyzers/MessagePack.Analyzers.csproj`.
-Pass `-p:PackageVersion=999.20261001.42` to validate a release-shaped version
+Pass `-p:PackageVersion=999.20261001.42-sylinko` to validate a release-shaped version
 locally and use it for the consumer smoke test as well.
 The analyzer's pack target resolves its project builds, so do not use --no-build.
